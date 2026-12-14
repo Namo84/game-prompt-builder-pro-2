@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13"><meta name="description" content="GAME PROMPT BUILDER PRO — Build, version, and publish powerful game-development prompts.">
+<title>ตัวช่วยสร้างพรอมต์เกม PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#252d40;--muted:#8b96ad;--text:#edf1fb;--purple:#8b5cf6;--cyan:#42d9f5;--green:#45d49a;--red:#ff6b81;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30205a66,transparent 38%),radial-gradient(ellipse at 0% 45%,#12384a44,transparent 34%),var(--bg);color:var(--text);font-family:Kanit,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--purple),#3b82f6 65%,var(--cyan));display:grid;place-items:center;font:700 20px 'Space Grotesk';box-shadow:0 8px 28px #7652ef55}.brand h1{font:700 19px 'Space Grotesk';letter-spacing:.8px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#111827;color:#b9c3d8;border-radius:999px;padding:7px 12px;font-size:12px}.pill b{color:var(--green)}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}.sidebar,.panel{background:linear-gradient(180deg,#141a2aee,#0f1420ee);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.sidebar{padding:14px;height:max-content;position:sticky;top:18px}.navlabel{font-size:10px;color:#68758e;letter-spacing:1.5px;padding:10px 10px 7px}.navbtn{width:100%;border:0;background:transparent;color:#aeb9ce;text-align:left;padding:11px 12px;border-radius:11px;margin:2px 0;display:flex;gap:11px;align-items:center;font-size:13px}.navbtn.active,.navbtn:hover{background:linear-gradient(90deg,#7c3aed33,#2563eb18);color:white}.navbtn.active{box-shadow:inset 2px 0 var(--purple)}.navico{width:20px;text-align:center;font-size:16px}.sidefoot{border-top:1px solid var(--line);margin-top:15px;padding:14px 9px 4px;color:var(--muted);font-size:11px;line-height:1.7}.main{min-width:0}.hero{padding:24px 26px;background:linear-gradient(115deg,#21163e,#152b42 65%,#12232f);border:1px solid #44356a;border-radius:20px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff16;border-radius:50%;right:8%;top:-120px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}.eyebrow{color:#b6a0ff;font:600 10px 'Space Grotesk';letter-spacing:2px}.hero h2{font:700 clamp(22px,3vw,32px) 'Space Grotesk';margin:8px 0}.hero p{color:#b9c3d7;font-size:13px;margin:0;max-width:650px}.hero-tags{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.tag{font-size:11px;border:1px solid #ffffff25;background:#ffffff0b;padding:5px 9px;border-radius:7px;color:#d8def0}.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{padding:19px;margin-bottom:15px}.panel h3{font-size:15px;margin:0 0 4px}.sub{font-size:11px;color:var(--muted);margin:0 0 17px}.field{margin:0 0 13px}.field label{display:block;color:#b9c3d8;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b101b;color:var(--text);padding:10px 12px;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}.field textarea{min-height:95px;resize:vertical}.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#0c1220;border:1px solid var(--line);border-radius:9px;font-size:11px;color:#c7d0e2}.check input{accent-color:var(--purple)}.btn{border:1px solid var(--line);background:#1a2233;color:#e7ecf8;border-radius:10px;padding:9px 13px;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:#6750b8}.btn.primary{background:linear-gradient(120deg,#7c3aed,#4f46e5);border:0;color:white;font-weight:600}.btn.cyan{background:linear-gradient(120deg,#0e7490,#2563eb);border:0;color:white}.btn.green{background:#145b45;border-color:#217c5f;color:#c5ffe7}.btn.danger{color:#ff9aaa}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.output{min-height:370px;max-height:650px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#080d17;border:1px solid #263149;border-radius:12px;padding:16px;color:#d5def0;font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px;border-radius:14px;border:1px solid var(--line);background:#101726}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 24px 'Space Grotesk';margin-top:5px}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);background:#0d1320;border-radius:11px}.item strong{font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:#26304a;color:#bdc9e3}.badge.ok{background:#123c31;color:#78e8bc}.empty{color:var(--muted);font-size:12px;text-align:center;padding:24px}.notice{border:1px solid #65512b;background:#2c2415;color:#f3d89b;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.6;margin-bottom:13px}.success{border-color:#1d624a;background:#102c24;color:#a8f0d2}.dangerbox{border:1px solid #713449;background:#301722;color:#ffb8c5;padding:11px;border-radius:10px;font-size:11px;line-height:1.6}.hidden{display:none!important}.footer{text-align:center;color:#59657c;font-size:10px;padding:20px}.modalback{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:20}.modalback.show{display:grid}.modal{width:min(550px,100%);background:#121827;border:1px solid #34405a;border-radius:18px;padding:22px;box-shadow:0 25px 90px #000b}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);line-height:1.6}.close{float:right;background:none;border:0;color:#aab4c8;font-size:20px}.toast{position:fixed;right:22px;bottom:22px;background:#18243a;border:1px solid #465779;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);z-index:30;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.smallmuted{font-size:10px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:15px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:3px;padding:8px}.navlabel,.sidefoot{display:none}.navbtn{white-space:nowrap;width:auto;padding:9px 11px}.grid2{grid-template-columns:1fr}.hero{padding:20px}.statgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.shell{padding:12px}.top{align-items:flex-start}.brand h1{font-size:15px}.pill{display:none}.stat{padding:10px}.stat strong{font-size:19px}.panel{padding:14px}.checkgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">GP</div><div><h1>ตัวช่วยสร้างพรอมต์เกม <span style="color:#9c7cff">PRO</span></h1><p>ตอบคำถามง่าย ๆ แล้วสร้าง MASTER PROMPT สำหรับ Claude</p></div></div>
+ <div class="top-actions"><span class="pill">เวอร์ชัน <b id="appVersion">1.1.0</b></span><button class="btn" id="checkUpdateTop">↻ ตรวจสอบอัปเดต</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="navlabel">พื้นที่ทำงาน</div>
+ <button class="navbtn active" data-view="builder"><span class="navico">✦</span> สร้างพรอมต์เกม</button>
+ <button class="navbtn" data-view="projects"><span class="navico">▣</span> โปรเจกต์ของฉัน</button>
+ <button class="navbtn" data-view="versions"><span class="navico">◷</span> ประวัติเวอร์ชัน</button>
+ <div class="navlabel">เผยแพร่และระบบ</div>
+ <button class="navbtn" data-view="github"><span class="navico">⌘</span> ศูนย์ GitHub</button>
+ <button class="navbtn" data-view="updates"><span class="navico">↻</span> อัปเดต</button>
+ <button class="navbtn" data-view="settings"><span class="navico">⚙</span> ตั้งค่า</button>
+ <div class="sidefoot">พื้นที่ทำงานในอุปกรณ์นี้<br>โปรเจกต์บันทึกไว้ในเบราว์เซอร์<br><span style="color:#8b72ee">●</span> พร้อมสร้างเกม</div>
+</aside>
+<main class="main">
+<section class="hero"><div class="eyebrow">จากไอเดียเกม → พรอมต์พร้อมพัฒนา</div><h2>ตอบคำถาม แล้วให้ AI ช่วยออกแบบเกมของคุณ</h2><p>เลือกแนวเกม ตอบความต้องการทีละข้อ ดูตัวอย่างคำตอบ และสร้าง MASTER PROMPT ภาษาไทยสำหรับ Claude ได้ทันที</p><div class="hero-tags"><span class="tag">✦ สร้างพรอมต์ด้วย AI</span><span class="tag">◈ จัดการเวอร์ชัน</span><span class="tag">⌘ พร้อมลง GitHub</span><span class="tag">⬡ บันทึกโปรเจกต์</span></div></section>
+
+<section class="view active" id="view-builder">
+ <div class="grid2">
+  <div class="panel">
+   <h3>✦ แบบสอบถามออกแบบเกม</h3><p class="sub">ตอบทีละข้อได้เลย ไม่จำเป็นต้องรู้ศัพท์นักพัฒนา</p>
+   <div class="field"><label>1. อยากตั้งชื่อเกมว่าอะไร?</label><input id="gameName" value="MY NEW GAME" placeholder="เช่น ร้านอาหารในฝัน"></div>
+   <div class="field"><label>2. อยากทำเกมแนวไหน?</label><select id="genre"><option value="Tycoon / Simulator">จำลองชีวิต / บริหารกิจการ (Tycoon / Simulator)</option><option value="Horror / Survival Horror">สยองขวัญ / เอาชีวิตรอด (Horror)</option><option value="RPG / Action RPG">สวมบทบาท / ผจญภัยเก็บเลเวล (RPG)</option><option value="Open World">โลกเปิด สำรวจได้อิสระ (Open World)</option><option value="Adventure">ผจญภัย ทำภารกิจ (Adventure)</option><option value="Racing">แข่งรถ (Racing)</option><option value="Sports / Football">กีฬา / ฟุตบอล (Sports)</option><option value="Fighting">ต่อสู้ (Fighting)</option><option value="Strategy">วางแผน บริหารกองกำลัง (Strategy)</option><option value="Sandbox">สร้างสรรค์ได้อิสระ (Sandbox)</option><option value="Platformer">กระโดดผ่านด่าน (Platformer)</option><option value="Other / Custom">อื่น ๆ / กำหนดเอง</option></select><div id="genreGuide" class="notice" style="margin-top:8px">💡 <b>Tycoon / Simulator:</b> เหมาะกับเกมบริหารร้านอาหาร สร้างฐาน อัปเกรดกิจการ และพัฒนาธุรกิจ</div><div class="smallmuted">คำแนะนำ: เลือกแนวที่ชอบได้เลย ระบบจะแสดงคำอธิบายและไอเดียตัวอย่างให้</div></div>
+   <div class="field"><label>3. อยากให้เล่นบนอุปกรณ์อะไร?</label><select id="platform"><option value="Web Browser">เว็บเบราว์เซอร์ (เปิดผ่านเว็บไซต์)</option><option value="PC / Windows">คอมพิวเตอร์ Windows</option><option value="Mobile / Android & iOS">มือถือ Android และ iPhone</option><option value="Roblox">Roblox</option><option value="Cross-platform">เล่นได้หลายแพลตฟอร์ม</option></select></div>
+   <div class="grid2">
+    <div class="field"><label>4. ภาพเกมเป็นแบบไหน?</label><select id="dimension"><option value="3D">3 มิติ (3D)</option><option value="2D">2 มิติ (2D)</option><option value="2.5D">2.5 มิติ</option></select></div>
+    <div class="field"><label>5. อยากได้กราฟิกสไตล์ไหน?</label><select id="visual"><option value="Realistic / PBR">สมจริง รายละเอียดสูง (Realistic)</option><option value="Stylized 3D">3D มีสไตล์ สีสวย</option><option value="Low Poly">Low Poly เรียบง่าย</option><option value="Anime">อนิเมะ</option><option value="Pixel Art">พิกเซลอาร์ต</option><option value="AAA Cinematic">สมจริงระดับภาพยนตร์ AAA</option></select></div>
+   </div>
+   <div class="field"><label>6. อยากให้เล่นคนเดียวหรือเล่นกับเพื่อน?</label><select id="mode"><option value="Singleplayer">เล่นคนเดียว</option><option value="Multiplayer">เล่นหลายคนออนไลน์</option><option value="Singleplayer + Multiplayer">เล่นคนเดียวและออนไลน์กับเพื่อนได้</option><option value="Co-op">ร่วมมือกันเป็นทีม</option></select></div>
+   <div class="field"><label>7. อยากให้เกมยากระดับไหน?</label><select id="audience"><option value="Casual / Easy to learn">ง่าย เล่นสบาย มือใหม่ก็เล่นได้</option><option value="Intermediate">ปานกลาง มีอะไรให้ฝึก</option><option value="Hardcore / Deep systems">ยากและมีระบบลึก</option><option value="All players">เหมาะกับผู้เล่นทุกวัย</option></select></div>
+   <div class="field"><label>8. ผู้เล่นจะทำอะไรเป็นหลักในเกม?</label><textarea id="loop" placeholder="ตัวอย่าง: รับออเดอร์ → เตรียมวัตถุดิบ → ลากอาหารลงกระทะ → ปรุง → เสิร์ฟ → รับเงิน → อัปเกรดร้าน"></textarea></div>
+   <div class="field"><label>9. มีระบบพิเศษอะไรที่อยากได้?</label><textarea id="features" placeholder="ตัวอย่าง: ลากวัตถุดิบด้วยเมาส์, ฟิสิกส์อาหารสมจริง, ควันและน้ำมันกระเด็น, อัปเกรดอุปกรณ์, จ้างพนักงาน"></textarea></div>
+   <div class="field"><label>10. อยากให้บรรยากาศเกมเป็นแบบไหน?</label><input id="art" placeholder="ตัวอย่าง: ร้านอาหารอบอุ่น แสงสวย วัสดุสมจริง รายละเอียดคมชัด"></div>
+   <div class="field"><label>11. เทคโนโลยีที่อยากใช้ (ไม่รู้ก็ใช้ค่าเริ่มต้นได้)</label><input id="tech" value="React, TypeScript, Vite, Three.js / React Three Fiber" placeholder="เทคโนโลยีที่ต้องการ"></div>
+   <div class="field"><label>12. อยากให้มีระบบอะไรบ้าง? (เลือกได้หลายข้อ)</label><div class="checkgrid" id="systemChecks">
+    <label class="check"><input type="checkbox" value="Player controls and camera" checked> Controls & Camera</label>
+    <label class="check"><input type="checkbox" value="Gameplay and progression" checked> Gameplay Loop</label>
+    <label class="check"><input type="checkbox" value="Inventory and items" checked> Inventory</label>
+    <label class="check"><input type="checkbox" value="Economy and shop" checked> Economy & Shop</label>
+    <label class="check"><input type="checkbox" value="NPC and AI behavior" checked> NPC / AI</label>
+    <label class="check"><input type="checkbox" value="Missions and achievements"> Missions</label>
+    <label class="check"><input type="checkbox" value="Multiplayer and networking"> Multiplayer</label>
+    <label class="check"><input type="checkbox" value="Save and load system" checked> Save System</label>
+    <label class="check"><input type="checkbox" value="Audio and visual effects" checked> Audio & VFX</label>
+    <label class="check"><input type="checkbox" value="Settings and accessibility"> Settings</label>
+    <label class="check"><input type="checkbox" value="Analytics and balancing"> Balancing</label>
+    <label class="check"><input type="checkbox" value="Automated tests and QA" checked> Testing / QA</label>
+   </div></div>
+   <div class="field"><label>13. มีความต้องการเพิ่มเติมไหม?</label><textarea id="extra" placeholder="ตัวอย่าง: รองรับมือถือ, บันทึกความคืบหน้า, มีระบบอัปเดต, โค้ดจัดระเบียบพร้อมลง GitHub"></textarea></div>
+   <div class="btnrow"><button class="btn primary" id="generate">✦ สร้าง MASTER PROMPT</button><button class="btn" id="saveProject">บันทึกโปรเจกต์</button></div>
+  </div>
+  <div class="panel">
+   <h3>▤ ตัวอย่าง MASTER PROMPT</h3><p class="sub">ระบบจะสร้างคำสั่งให้ Claude จากคำตอบของคุณ แก้ไขก่อนคัดลอกได้</p>
+   <div class="btnrow" style="margin-bottom:12px"><button class="btn" id="copyPrompt">คัดลอกพรอมต์</button><button class="btn" id="downloadMd">ดาวน์โหลด .MD</button><button class="btn" id="downloadTxt">ดาวน์โหลด .TXT</button></div>
+   <textarea class="output" id="promptOutput" spellcheck="false" style="width:100%;min-height:570px"></textarea>
+   <div class="smallmuted" style="margin-top:9px">แก้ไขข้อความได้โดยตรง • บันทึกเวอร์ชันเพื่อเก็บประวัติการเปลี่ยนแปลง</div>
+   <div class="divider"></div>
+   <div class="field"><label>บันทึกหมายเหตุของเวอร์ชันนี้</label><input id="versionNote" placeholder="เช่น เพิ่มระบบ cooking physics"></div>
+   <button class="btn cyan" id="saveVersion">＋ บันทึกเวอร์ชันใหม่</button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="view-projects">
+ <div class="panel"><h3>▣ My Projects</h3><p class="sub">โปรเจกต์ที่บันทึกไว้ในเบราว์เซอร์นี้</p><div class="statgrid"><div class="stat"><small>Total Projects</small><strong id="projectCount">0</strong></div><div class="stat"><small>Prompt Versions</small><strong id="versionCount">0</strong></div><div class="stat"><small>Storage</small><strong style="font-size:17px">Local</strong></div></div><div class="list" id="projectList"></div></div>
+</section>
+
+<section class="view" id="view-versions">
+ <div class="panel"><h3>◷ Version History</h3><p class="sub">เก็บ Snapshot ของ Prompt เพื่อย้อนกลับหรือเปรียบเทียบการพัฒนา</p><div class="list" id="versionList"></div></div>
+</section>
+
+<section class="view" id="view-github">
+ <div class="panel"><h3>⌘ GitHub Center</h3><p class="sub">ส่งออกโปรเจกต์พร้อม README, CHANGELOG และไฟล์เว็บไซต์ หรือ Push เข้า GitHub Repository โดยตรง</p>
+ <div class="notice">ความปลอดภัย: Personal Access Token จะถูกใช้ในหน่วยความจำของหน้านี้เท่านั้น ไม่บันทึกลง LocalStorage และควรใช้ Token ที่มีสิทธิ์เฉพาะ Repository ที่ต้องการ</div>
+ <div class="grid2">
+  <div><h3 style="font-size:13px;margin-bottom:12px">Export GitHub-ready ZIP</h3><p class="sub">สร้างชุดไฟล์พร้อม README.md, CHANGELOG.md, prompt และ source website</p><div class="field"><label>Repository / Project Name</label><input id="repoName" value="game-prompt-builder-pro"></div><div class="field"><label>Description</label><input id="repoDesc" value="A premium game master prompt builder."></div><button class="btn primary" id="exportZip">↓ Download GitHub ZIP</button></div>
+  <div><h3 style="font-size:13px;margin-bottom:12px">Push directly to GitHub</h3><p class="sub">สร้าง Repository ใหม่และอัปโหลดไฟล์ผ่าน GitHub REST API</p><div class="field"><label>GitHub Personal Access Token</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_..."></div><div class="field"><label>Repository visibility</label><select id="ghVisibility"><option value="false">Public</option><option value="true">Private</option></select></div><div class="field"><label>Commit message</label><input id="commitMessage" value="Initial commit: GAME PROMPT BUILDER PRO"></div><button class="btn cyan" id="pushGithub">⌘ Create repo & Push</button></div>
+ </div><div id="githubStatus" class="smallmuted" style="margin-top:14px"></div>
+ <div class="divider"></div><h3 style="font-size:13px">GitHub Pages</h3><p class="sub">หลัง Push สำเร็จ ไปที่ Repository → Settings → Pages → Deploy from a branch → main / root เพื่อเปิดเว็บไซต์</p><button class="btn" id="openGithubPages">Open GitHub Pages documentation ↗</button>
+ </div>
+</section>
+
+<section class="view" id="view-updates">
+ <div class="panel"><h3>↻ Update Center</h3><p class="sub">ตรวจสอบเวอร์ชันแอปและจัดการประวัติการอัปเดต Prompt</p><div class="statgrid"><div class="stat"><small>Current App</small><strong id="currentApp">1.0.0</strong></div><div class="stat"><small>Latest Checked</small><strong id="latestApp" style="font-size:18px">—</strong></div><div class="stat"><small>Prompt Version</small><strong id="latestPrompt" style="font-size:18px">v1.0</strong></div></div><div class="field"><label>GitHub Repository URL สำหรับตรวจสอบ Release</label><input id="updateRepo" placeholder="https://github.com/username/game-prompt-builder-pro"></div><div class="btnrow"><button class="btn primary" id="checkUpdate">Check for app updates</button><button class="btn" id="saveUpdateRepo">Save update source</button></div><div id="updateResult" style="margin-top:15px"></div><div class="divider"></div><h3 style="font-size:13px">How app updates work</h3><p class="sub">เว็บนี้ตรวจสอบ GitHub Releases ของ Repository ที่กำหนด หากมีเวอร์ชันใหม่จะแสดง Release และลิงก์ให้ไปอัปเดต/Deploy โค้ดใหม่ การติดตั้งอัปเดตจริงต้องเผยแพร่ไฟล์เวอร์ชันใหม่ไปยัง Hosting หรือ GitHub Pages</p></div>
+</section>
+
+<section class="view" id="view-settings">
+ <div class="panel"><h3>⚙ Settings & Data</h3><p class="sub">จัดการข้อมูลในเบราว์เซอร์และตั้งค่าแอป</p><div class="field"><label>Display Name</label><input id="displayName" placeholder="My Workspace"></div><div class="field"><label>Default AI Assistant</label><select id="defaultAI"><option>Claude</option><option>ChatGPT</option><option>Gemini</option><option>GitHub Copilot</option><option>Other</option></select></div><div class="btnrow"><button class="btn primary" id="saveSettings">Save Settings</button><button class="btn" id="backupData">Export All Data (JSON)</button><button class="btn" id="importDataBtn">Import Backup</button><input type="file" id="importDataFile" accept=".json,application/json" class="hidden"></div><div class="divider"></div><div class="dangerbox">การล้างข้อมูลจะลบโปรเจกต์และประวัติเวอร์ชันที่เก็บไว้ในเบราว์เซอร์นี้อย่างถาวร ควร Export Backup ก่อน</div><button class="btn danger" id="clearData" style="margin-top:12px">Clear all local data</button></div>
+</section>
+</main></div>
+<div class="footer">GAME PROMPT BUILDER PRO · VERSION 1.1.0 · YOUR IDEAS, YOUR WORKSPACE</div>
+</div>
+<div class="modalback" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><h3 id="modalTitle">Confirm</h3><p id="modalText"></p><div class="btnrow" id="modalActions"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const APP_VERSION='1.1.0', KEY='gpbpro_data_v1';
+const $=id=>document.getElementById(id);
+const blank=()=>({projects:[],versions:[],settings:{},updateRepo:''});
+let db=loadDB(), currentProjectId=null;
+function loadDB(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return blank()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function uid(){return 'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function stamp(){return new Date().toISOString()}
+function date(s){return new Date(s).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function safeName(s){return (s||'game-project').toLowerCase().trim().replace(/[^a-z0-9ก-๙]+/g,'-').replace(/^-|-$/g,'')||'game-project'}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));renderAll()}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function formData(){return {name:$('gameName').value.trim()||'Untitled Game',genre:$('genre').value,platform:$('platform').value,dimension:$('dimension').value,visual:$('visual').value,mode:$('mode').value,audience:$('audience').value,loop:$('loop').value,features:$('features').value,art:$('art').value,tech:$('tech').value,systems:[...document.querySelectorAll('#systemChecks input:checked')].map(x=>x.value),extra:$('extra').value}}
+function makePrompt(d){return `# MASTER PROMPT — ${d.name.toUpperCase()}
+
+## บทบาทของ AI
+คุณคือผู้อำนวยการสร้างเกมอาวุโส วิศวกร Gameplay สถาปนิกซอฟต์แวร์ นักออกแบบ 3D/UI/UX และ QA Engineer ทำหน้าที่สร้างเกมที่เล่นได้จริง ไม่ใช่เพียงภาพตัวอย่างหรือหน้าจอจำลอง
+
+## 1. ภาพรวมโครงการ
+- ชื่อเกม: ${d.name}
+- แนวเกม: ${d.genre}
+- แพลตฟอร์ม: ${d.platform}
+- มิติ: ${d.dimension}
+- สไตล์ภาพ: ${d.visual}
+- รูปแบบผู้เล่น: ${d.mode}
+- ระดับความยาก: ${d.audience}
+- เทคโนโลยี: ${d.tech}
+
+## 2. แนวคิดและรูปแบบการเล่น
+สร้างเกมที่มีเอกลักษณ์ เข้าใจง่าย มีความสนุก มีความคืบหน้า และมี Feedback ที่ชัดเจน
+
+วงจรการเล่นหลัก:
+${d.loop||'- ออกแบบวงจรการเล่นที่เหมาะกับแนวเกม และทำให้เล่นซ้ำได้อย่างสนุก'}
+
+ระบบหรือจุดเด่นที่ต้องการ:
+${d.features||'- เสนอระบบพิเศษที่เหมาะกับแนวเกมและทำให้เกมแตกต่าง'}
+
+บรรยากาศและทิศทางงานภาพ:
+${d.art||'- ออกแบบภาพ แสง วัสดุ และบรรยากาศให้สอดคล้องกับแนวเกม'}
+
+## 3. ระบบที่ต้องมี
+${d.systems.map((x,i)=>`${i+1}. ${x}`).join('\n')||'ออกแบบระบบหลักที่จำเป็นสำหรับเกมแนวนี้'}
+
+## 4. ประสบการณ์ผู้เล่นและเนื้อหา
+ออกแบบตั้งแต่การเริ่มเกม Tutorial การควบคุม การโต้ตอบ รางวัล ความยาก ความสมดุล และกรณีผิดพลาดต่าง ๆ ต้องมีข้อมูลตัวอย่างที่เล่นได้จริง และออกแบบให้เพิ่มด่าน ไอเทม ตัวละคร ภารกิจ หรือแผนที่ได้ภายหลัง
+
+## 5. ภาพ เสียง และ UI/UX
+สร้างภาพตามสไตล์ที่เลือก ใช้แสง เงา วัสดุ เอฟเฟกต์ และแอนิเมชันอย่างมีคุณภาพ ออกแบบเมนู HUD ปุ่ม และหน้าจอให้ใช้งานง่าย รองรับขนาดหน้าจอที่เหมาะสม มีเสียงประกอบและการตั้งค่าที่จำเป็น ห้ามใช้กล่อง Placeholder แทนระบบจริงโดยไม่มีเหตุผล
+
+## 6. สถาปัตยกรรมและคุณภาพโค้ด
+แยกโค้ดเป็นระบบและไฟล์อย่างเป็นระเบียบ ใช้ชื่อที่สื่อความหมาย จัดการ State และ Input อย่างถูกต้อง ป้องกัน Error และ Memory Leak คำนึงถึงประสิทธิภาพและการขยายระบบในอนาคต
+
+## 7. การบันทึกและความคืบหน้า
+บันทึกข้อมูลสำคัญของผู้เล่นอย่างเหมาะสม มีการโหลดข้อมูล ตรวจสอบข้อมูลผิดพลาด และแจ้งสถานะการบันทึกอย่างชัดเจน
+
+## 8. การทดสอบและเกณฑ์ส่งมอบ
+- เกมต้องเปิดและเล่นได้จริงบนแพลตฟอร์มเป้าหมาย
+- ปุ่มและระบบทุกส่วนต้องทำงาน ไม่ใช่ปุ่มตกแต่ง
+- ไม่มี Error สำคัญใน Console
+- ทดสอบการควบคุม การเปลี่ยนฉาก การบันทึก และการปรับขนาดหน้าจอ
+- จัดเตรียม README วิธีติดตั้ง วิธีรัน และวิธี Deploy
+- หากมีข้อจำกัด ให้แจ้งตรง ๆ และเสนอวิธีแก้ ห้ามอ้างว่าทำระบบที่ยังไม่ได้ทำเสร็จ
+
+## 9. ข้อกำหนดเพิ่มเติมจากผู้ใช้
+${d.extra||'ไม่มีข้อกำหนดเพิ่มเติม'}
+
+## 10. วิธีดำเนินงาน
+ก่อนเริ่มเขียนโค้ด ให้สรุปแผนสถาปัตยกรรมและโครงสร้างไฟล์ จากนั้นพัฒนาเกมให้ครบเป็นลำดับ รันทดสอบ ตรวจแก้ปัญหา และส่งมอบไฟล์ทั้งหมดที่จำเป็น ห้ามหยุดแค่ตัวอย่างหรือคำอธิบาย ให้สร้างผลงานที่ใช้งานได้จริง` }
+
+function fillForm(p){currentProjectId=p.id;['name','genre','platform','dimension','visual','mode','audience','loop','features','art','tech','extra'].forEach(k=>{const el=$(({name:'gameName',visual:'visual'}[k]||k));if(el)el.value=p[k]??''});document.querySelectorAll('#systemChecks input').forEach(x=>x.checked=(p.systems||[]).includes(x.value));$('promptOutput').value=p.prompt||makePrompt(p);showView('builder')}
+function renderAll(){ $('projectCount').textContent=db.projects.length;$('versionCount').textContent=db.versions.length;$('currentApp').textContent=APP_VERSION;$('appVersion').textContent=APP_VERSION;$('latestPrompt').textContent=db.versions[0]?'v'+db.versions[0].number:'v1.0';$('updateRepo').value=db.updateRepo||'';renderProjects();renderVersions();$('displayName').value=db.settings.displayName||'';$('defaultAI').value=db.settings.defaultAI||'Claude'}
+function renderProjects(){const el=$('projectList');if(!db.projects.length){el.innerHTML='<div class="empty">ยังไม่มีโปรเจกต์ — ไปที่ Prompt Builder เพื่อเริ่มสร้างเกมแรกของคุณ</div>';return}el.innerHTML=db.projects.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${esc(p.genre)} · Updated ${date(p.updatedAt)}</small></div><div class="btnrow"><button class="btn" data-load="${p.id}">Open</button><button class="btn danger" data-delete="${p.id}">Delete</button></div></div>`).join('');el.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const p=db.projects.find(x=>x.id===b.dataset.load);if(p)fillForm(p)});el.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>confirmAction('Delete project?','ลบโปรเจกต์นี้หรือไม่? ประวัติเวอร์ชันที่เกี่ยวข้องจะถูกเก็บไว้แยกต่างหาก',()=>{db.projects=db.projects.filter(p=>p.id!==b.dataset.delete);if(currentProjectId===b.dataset.delete)currentProjectId=null;persist()}))}
+function renderVersions(){const el=$('versionList');if(!db.versions.length){el.innerHTML='<div class="empty">ยังไม่มีประวัติเวอร์ชัน กด Save New Prompt Version เพื่อเริ่มเก็บประวัติ</div>';return}el.innerHTML=db.versions.map(v=>`<div class="item"><div><strong>${esc(v.projectName)} · v${v.number}</strong><small>${esc(v.note)} · ${date(v.createdAt)}</small></div><div class="btnrow"><button class="btn" data-restore="${v.id}">Restore</button><button class="btn" data-vdownload="${v.id}">Export</button></div></div>`).join('');el.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{const v=db.versions.find(x=>x.id===b.dataset.restore);if(v){$('promptOutput').value=v.prompt;toast('โหลด Prompt จาก v'+v.number+' แล้ว')}});el.querySelectorAll('[data-vdownload]').forEach(b=>b.onclick=()=>{const v=db.versions.find(x=>x.id===b.dataset.vdownload);if(v)download(safeName(v.projectName)+'-v'+v.number+'.md',v.prompt,'text/markdown')})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function confirmAction(title,msg,fn){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('modalActions').innerHTML='<button class="btn" id="cancelModal">Cancel</button><button class="btn danger" id="confirmModal">Confirm</button>';$('modal').classList.add('show');$('cancelModal').onclick=()=>$('modal').classList.remove('show');$('confirmModal').onclick=()=>{$('modal').classList.remove('show');fn()}}
+$('closeModal').onclick=()=>$('modal').classList.remove('show');
+function projectFiles(){const prompt=$('promptOutput').value||makePrompt(formData());const name=safeName($('repoName').value||$('gameName').value);const readme=`# ${name}\\n\\n${$('repoDesc').value||'Created with GAME PROMPT BUILDER PRO.'}\\n\\n## Run locally\\nOpen \`index.html\` in a modern browser. Internet access is needed for Google Fonts and JSZip CDN.\\n\\n## Deploy to GitHub Pages\\n1. Push this repository to GitHub.\\n2. Open Settings → Pages.\\n3. Choose Deploy from a branch, select main and / (root).\\n4. Save and wait for deployment.\\n\\n## Files\\n- \`index.html\`: GAME PROMPT BUILDER PRO app.\\n- \`MASTER-PROMPT.md\`: Current generated game prompt.\\n- \`CHANGELOG.md\`: Project changes.\\n`;const changelog=`# Changelog\\n\\n## 1.0.0 — ${new Date().toISOString().slice(0,10)}\\n- Initial release of GAME PROMPT BUILDER PRO.\\n- Prompt generation, local projects, prompt version history.\\n- GitHub ZIP export and direct GitHub publishing.\\n- GitHub Releases update checker.\\n`;return {'index.html':document.documentElement.outerHTML,'README.md':readme,'CHANGELOG.md':changelog,'MASTER-PROMPT.md':prompt,'.nojekyll':''}}
+$('exportZip').onclick=async()=>{if(!window.JSZip){toast('โหลดระบบ ZIP ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');return}try{const zip=new JSZip();Object.entries(projectFiles()).forEach(([k,v])=>zip.file(k,v));zip.file('package-info.json',JSON.stringify({name:$('repoName').value,version:APP_VERSION,generatedAt:stamp()},null,2));const blob=await zip.generateAsync({type:'blob'});const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=safeName($('repoName').value)+'.zip';a.click();URL.revokeObjectURL(u);toast('สร้าง GitHub ZIP สำเร็จ')}catch(e){toast('Export ไม่สำเร็จ: '+e.message)}};
+$('openGithubPages').onclick=()=>window.open('https://docs.github.com/en/pages','_blank','noopener');
+$('pushGithub').onclick=async()=>{const token=$('ghToken').value.trim();const repo=safeName($('repoName').value);if(!token){toast('กรุณาใส่ GitHub Token');return}const status=$('githubStatus');const btn=$('pushGithub');btn.disabled=true;status.textContent='กำลังเชื่อมต่อ GitHub…';try{const api=async(path,method='GET',body)=>{const r=await fetch('https://api.github.com'+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message||'GitHub API error '+r.status);return data};const user=await api('/user');status.textContent='ยืนยันบัญชี @'+user.login+' แล้ว กำลังสร้าง Repository…';const created=await api('/user/repos','POST',{name:repo,description:$('repoDesc').value,private:$('ghVisibility').value==='true',auto_init:true});const ref=await api('/repos/'+user.login+'/'+repo+'/git/ref/heads/'+created.default_branch);const base=await api('/repos/'+user.login+'/'+repo+'/git/commits/'+ref.object.sha);const files=projectFiles();const tree=[];for(const [path,content] of Object.entries(files)){const blob=await api('/repos/'+user.login+'/'+repo+'/git/blobs','POST',{content,encoding:'utf-8'});tree.push({path,mode:'100644',type:'blob',sha:blob.sha})}const newTree=await api('/repos/'+user.login+'/'+repo+'/git/trees','POST',{base_tree:base.tree.sha,tree});const commit=await api('/repos/'+user.login+'/'+repo+'/git/commits','POST',{message:$('commitMessage').value||'Publish project',tree:newTree.sha,parents:[base.sha]});await api('/repos/'+user.login+'/'+repo+'/git/refs/heads/'+created.default_branch,'PATCH',{sha:commit.sha});status.innerHTML='<div class="notice success">Push สำเร็จ! Repository: <a style="color:#9eeccf" target="_blank" rel="noopener" href="'+created.html_url+'">'+created.full_name+'</a><br>เปิด Settings → Pages เพื่อเผยแพร่เว็บไซต์</div>';toast('ส่งโปรเจกต์ขึ้น GitHub สำเร็จ');$('ghToken').value=''}catch(e){status.innerHTML='<div class="dangerbox">GitHub Push ไม่สำเร็จ: '+esc(e.message)+'<br>ตรวจสอบ Token, สิทธิ์ Contents และชื่อ Repository แล้วลองอีกครั้ง</div>'}finally{btn.disabled=false}};
+$('checkUpdateTop').onclick=()=>{showView('updates');checkUpdates()};
+async function checkUpdates(){const raw=$('updateRepo').value.trim();const out=$('updateResult');if(!raw){out.innerHTML='<div class="notice">ใส่ GitHub Repository URL ก่อน เช่น https://github.com/owner/repo</div>';return}const m=raw.match(/github\.com\/([^/]+)\/([^/#?]+)/i);if(!m){out.innerHTML='<div class="dangerbox">URL ไม่ถูกต้อง กรุณาใช้ URL ของ GitHub Repository</div>';return}out.innerHTML='<span class="smallmuted">กำลังตรวจสอบ Releases…</span>';try{const r=await fetch('https://api.github.com/repos/'+m[1]+'/'+m[2]+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(r.status===404){out.innerHTML='<div class="notice">ยังไม่พบ Release ล่าสุดใน Repository นี้ หรือ Repository ไม่มี Release ที่เผยแพร่แล้ว</div>';return}if(!r.ok)throw new Error('GitHub API status '+r.status);const rel=await r.json();const latest=(rel.tag_name||'').replace(/^v/i,'');$('latestApp').textContent=rel.tag_name||'—';const newer=latest&&compare(latest,APP_VERSION)>0;out.innerHTML='<div class="notice '+(newer?'success':'')+'">'+(newer?'มีเวอร์ชันใหม่ให้ใช้งาน: '+esc(rel.tag_name):'ตรวจสอบแล้ว — เวอร์ชันปัจจุบัน '+APP_VERSION+' (Latest: '+esc(rel.tag_name||'unknown')+')')+'<br>'+esc(rel.name||'')+'<br><a style="color:#b7a2ff" href="'+rel.html_url+'" target="_blank" rel="noopener">View release notes ↗</a></div>'+(newer?'<p class="smallmuted">ดาวน์โหลด Source/Assets จาก Release แล้ว Deploy เวอร์ชันใหม่ไปยัง Hosting เพื่ออัปเดตเว็บไซต์</p>':'')}catch(e){out.innerHTML='<div class="dangerbox">ตรวจสอบไม่ได้: '+esc(e.message)+' — อาจติดข้อจำกัด API หรือ Network</div>'}}
+function compare(a,b){const aa=a.split(/[.-]/).map(Number),bb=b.split(/[.-]/).map(Number);for(let i=0;i<Math.max(aa.length,bb.length);i++){if((aa[i]||0)>(bb[i]||0))return 1;if((aa[i]||0)<(bb[i]||0))return -1}return 0}
+$('checkUpdate').onclick=checkUpdates;$('saveUpdateRepo').onclick=()=>{db.updateRepo=$('updateRepo').value.trim();persist();toast('แหล่งตรวจสอบอัปเดตบันทึกแล้ว')};
+$('saveSettings').onclick=()=>{db.settings={displayName:$('displayName').value,defaultAI:$('defaultAI').value};persist();toast('บันทึกการตั้งค่าแล้ว')};
+$('backupData').onclick=()=>download('gpbpro-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json');
+$('importDataBtn').onclick=()=>$('importDataFile').click();
+$('importDataFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||!Array.isArray(data.projects)||!Array.isArray(data.versions))throw Error('Invalid backup format');db={...blank(),...data};persist();toast('นำเข้าข้อมูลสำเร็จ')}catch(err){toast('นำเข้าไม่สำเร็จ: '+err.message)}e.target.value=''};
+$('clearData').onclick=()=>confirmAction('Clear all local data','ลบโปรเจกต์ เวอร์ชัน และการตั้งค่าทั้งหมดหรือไม่?',()=>{db=blank();currentProjectId=null;persist();$('promptOutput').value='';toast('ล้างข้อมูลแล้ว')});
+const genreTips={"Tycoon / Simulator":"💡 <b>จำลองชีวิต / บริหารกิจการ:</b> เหมาะกับร้านอาหาร ร้านค้า สวนสนุก ฟาร์ม หรือสร้างเมือง ผู้เล่นหาเงิน จัดการทรัพยากร และอัปเกรดกิจการ","Horror / Survival Horror":"💡 <b>สยองขวัญ:</b> เน้นบรรยากาศกดดัน สำรวจ ไขปริศนา หลบหนี และบริหารทรัพยากร","RPG / Action RPG":"💡 <b>RPG:</b> เหมาะกับเกมมีตัวละคร เลเวล สกิล อุปกรณ์ เควสต์ และเนื้อเรื่อง","Open World":"💡 <b>โลกเปิด:</b> ผู้เล่นสำรวจแผนที่ขนาดใหญ่ ทำกิจกรรมได้อิสระ ค้นพบสถานที่และภารกิจ","Adventure":"💡 <b>ผจญภัย:</b> เน้นการสำรวจ แก้ปริศนา ต่อสู้ และทำภารกิจเป็นช่วง ๆ","Racing":"💡 <b>แข่งรถ:</b> เน้นการขับขี่ ฟิสิกส์รถ สนาม การจับเวลา และการปรับแต่งรถ","Sports / Football":"💡 <b>กีฬา / ฟุตบอล:</b> เน้นการแข่งขัน กติกา การควบคุมผู้เล่น ทีม และระบบทัวร์นาเมนต์","Fighting":"💡 <b>ต่อสู้:</b> เน้นคอมโบ ท่าพิเศษ การป้องกัน ตัวละคร และสมดุลการแข่งขัน","Strategy":"💡 <b>วางแผน:</b> เน้นการจัดการทรัพยากร ตัดสินใจ วางแผนระยะยาว และ AI คู่แข่ง","Sandbox":"💡 <b>Sandbox:</b> เปิดโอกาสให้สร้าง ทดลอง และกำหนดวิธีเล่นได้อย่างอิสระ","Platformer":"💡 <b>Platformer:</b> เน้นกระโดด หลบสิ่งกีดขวาง เก็บของ และผ่านด่าน","Other / Custom":"💡 <b>แนวกำหนดเอง:</b> อธิบายไอเดียเกมในช่องความต้องการเพิ่มเติมได้เลย"};$('genre').addEventListener('change',()=>{$('genreGuide').innerHTML=genreTips[$('genre').value]||genreTips['Other / Custom']});
+renderAll();
+</script>
+</body></html>
